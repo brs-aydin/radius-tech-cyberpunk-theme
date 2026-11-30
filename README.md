@@ -47,7 +47,7 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 |---|---|
 | **Live HUD wallpaper** | Animated wallpaper with *real* data: CPU graph, RAM, swap and disk bars, network traffic, top processes, uptime, fan speed, battery and a live system log. |
 | **Color scheme** | `Night City 2077`. Coral text on black, cyan selections and a yellow active title bar. GTK apps (Chrome, Firefox, GIMP…) follow it through Breeze GTK. |
-| **Window decoration** | `RD-OS`: flat, sharp title bars with a **cut top-right corner**, uppercase Rajdhani titles, HUD tick marks, and a red hover on close. |
+| **Window decoration** | `RD-OS`: flat, sharp title bars with a **cut top-right corner**, uppercase Rajdhani titles without the trailing app name (`Home — Dolphin` → `HOME`), HUD tick marks, and a red hover on close. |
 | **Glitch animation** | KWin effect `RD-OS Glitch`. Windows flash and jitter in, and switch off like a CRT when closed. It replaces the default *Scale* animation and can be changed in *System Settings → Window Management → Desktop Effects*. |
 | **VS Code / VSCodium** | `RD-OS // Radius Tech` color theme tuned for long sessions: black UI with red accents, yellow only for the active tab, and readable warm text. Installed automatically if VS Code or VSCodium is present. |
 | **Panel theme** | Thin (30 px), non-floating panel with sharp corners and a neon-yellow top edge. |

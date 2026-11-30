@@ -84,7 +84,7 @@ Decoration {
             anchors { left: leftButtonGroup.right; right: rightButtonGroup.left; leftMargin: 8; rightMargin: 8; verticalCenter: parent.verticalCenter }
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideMiddle
-            text: decoration.client.caption.toUpperCase()
+            text: root.shortCaption(decoration.client.caption).toUpperCase()
             color: root.active ? root.cVoid : root.cCoral
             font.family: "Rajdhani"
             font.weight: Font.Bold
@@ -121,6 +121,21 @@ Decoration {
     Component { id: closeButtonComponent; RdButton { buttonType: DecorationOptions.DecorationButtonClose; size: root.buttonSize } }
     Component { id: appMenuButtonComponent; RdButton { buttonType: DecorationOptions.DecorationButtonApplicationMenu; size: root.buttonSize } }
     Component { id: menuButtonComponent; MenuButton { width: root.buttonSize; height: root.buttonSize } }
+
+    // "Home — Dolphin" -> "Home": drop the trailing application name.
+    // KDE apps and Firefox use an em/en dash; a plain " - " is only stripped for known
+    // app names, so file names like "report - final.txt" stay intact.
+    readonly property var knownApps: ["Google Chrome", "Chromium", "Visual Studio Code", "VSCodium",
+                                      "Code - OSS", "Mozilla Firefox", "Brave", "Vivaldi", "Opera"]
+    function shortCaption(c) {
+        var m = c.match(/^(.*\S)\s+[—–]\s+[^—–]+$/)
+        if (m) return m[1]
+        for (var i = 0; i < knownApps.length; i++) {
+            var suffix = " - " + knownApps[i]
+            if (c.length > suffix.length && c.endsWith(suffix)) return c.slice(0, -suffix.length)
+        }
+        return c
+    }
 
     function applyBorders() {
         borders.setBorders(root.border)
