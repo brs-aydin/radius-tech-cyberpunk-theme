@@ -7,7 +7,14 @@
 Black, neon yellow, coral red and cyan, sharp corners everywhere, and a wallpaper that shows live system data.<br>
 Inspired by the in-game computer terminals of *Cyberpunk 2077*.
 
-![Desktop](screenshots/desktop.png)
+[![Release](https://img.shields.io/github/v/release/brs-aydin/radius-tech-cyberpunk-theme?color=fcee0a&labelColor=08080c&style=flat-square)](https://github.com/brs-aydin/radius-tech-cyberpunk-theme/releases)
+[![KDE Plasma 6](https://img.shields.io/badge/KDE_Plasma-6-5ef6ff?logo=kde&logoColor=5ef6ff&labelColor=08080c&style=flat-square)](https://kde.org/plasma-desktop/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff6056?labelColor=08080c&style=flat-square)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/brs-aydin/radius-tech-cyberpunk-theme?color=fcee0a&labelColor=08080c&style=flat-square)](https://github.com/brs-aydin/radius-tech-cyberpunk-theme/stargazers)
+
+![Live HUD wallpaper](screenshots/hud.gif)
+
+<sub>The wallpaper is live: every number, graph and log line above is real system data.</sub>
 
 </div>
 
@@ -46,6 +53,9 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 ---
 
 ## Screenshots
+
+### Desktop with the panel
+![Desktop](screenshots/desktop.png)
 
 ### Login screen (SDDM)
 ![Login screen](screenshots/login.png)
@@ -161,6 +171,8 @@ The wallpaper is a native Plasma wallpaper plugin written in QML (`org.nightcity
 - polls data every 3 s.
 
 Measured overhead is about **4 % of one CPU core** in `plasmashell`.
+
+**Privacy:** MAC addresses in the log panel are masked as `XX:XX:XX:XX:XX:XX`. That way, screenshots and screen shares don't leak device IDs.
 
 To switch between the HUD and the static image: *right-click the desktop → Configure Desktop and Wallpaper → Wallpaper type* → **Night City HUD** or **Image**.
 
