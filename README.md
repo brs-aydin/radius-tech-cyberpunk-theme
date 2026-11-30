@@ -54,7 +54,12 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 
 ## Screenshots
 
-### Desktop with the panel
+### HUD wallpaper at 2560×1440
+The HUD is resolution-independent and scales to any screen. [Full-size image](screenshots/hud-1440p.png).
+
+![HUD at 1440p](screenshots/hud-1440p.png)
+
+### On a real 1366×768 laptop, with the panel
 ![Desktop](screenshots/desktop.png)
 
 ### Login screen (SDDM)
