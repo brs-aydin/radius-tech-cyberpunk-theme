@@ -9,6 +9,7 @@ Inspired by the in-game computer terminals of *Cyberpunk 2077*.
 
 [![Release](https://img.shields.io/github/v/release/brs-aydin/radius-tech-cyberpunk-theme?color=fcee0a&labelColor=08080c&style=flat-square)](https://github.com/brs-aydin/radius-tech-cyberpunk-theme/releases)
 [![KDE Plasma 6](https://img.shields.io/badge/KDE_Plasma-6-5ef6ff?logo=kde&logoColor=5ef6ff&labelColor=08080c&style=flat-square)](https://kde.org/plasma-desktop/)
+[![lint](https://img.shields.io/github/actions/workflow/status/brs-aydin/radius-tech-cyberpunk-theme/lint.yml?label=lint&labelColor=08080c&color=1ef0a0&style=flat-square)](https://github.com/brs-aydin/radius-tech-cyberpunk-theme/actions/workflows/lint.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff6056?labelColor=08080c&style=flat-square)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/brs-aydin/radius-tech-cyberpunk-theme?color=fcee0a&labelColor=08080c&style=flat-square)](https://github.com/brs-aydin/radius-tech-cyberpunk-theme/stargazers)
 

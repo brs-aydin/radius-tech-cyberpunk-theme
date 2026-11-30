@@ -1,0 +1,46 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shellcheck
+        run: shellcheck -S warning install.sh scripts/sysinfo.sh
+
+      - name: fish syntax
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fish
+          fish -n fish/config.fish
+
+      - name: JSON / XML / TOML metadata
+        run: |
+          python3 - <<'PY'
+          import json, glob, tomllib, xml.etree.ElementTree as ET
+          for f in glob.glob('plasma/**/metadata.json', recursive=True):
+              json.load(open(f)); print('ok', f)
+          for f in glob.glob('plasma/**/*.xml', recursive=True) + glob.glob('plasma/**/*.svg', recursive=True):
+              ET.parse(f); print('ok', f)
+          tomllib.load(open('starship/starship.toml', 'rb')); print('ok starship.toml')
+          PY
+
+      - name: sysinfo.sh produces every field the HUD reads
+        run: |
+          out="$(bash scripts/sysinfo.sh)"
+          echo "$out" | head -20
+          for k in cpu mem swap net disk uptime load procs host user kernel cores; do
+            echo "$out" | grep -q "^$k=" || { echo "missing field: $k"; exit 1; }
+          done
+
+      - name: installer dry run (files only, no session changes)
+        run: |
+          export HOME="$(mktemp -d)"
+          NO_APPLY=1 bash install.sh --no-packages --no-sddm --no-icons
+          test -f "$HOME/.local/share/plasma/wallpapers/org.nightcity.hud/contents/ui/main.qml"
+          test -f "$HOME/.local/share/color-schemes/NightCity2077.colors"
+          test -f "$HOME/.config/starship.toml"

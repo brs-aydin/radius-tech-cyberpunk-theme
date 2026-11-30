@@ -1,0 +1,32 @@
+name: Bug report
+description: Something looks wrong or the installer failed
+labels: [bug]
+body:
+  - type: input
+    id: distro
+    attributes:
+      label: Distro and version
+      placeholder: e.g. Arch Linux, Fedora 45 KDE, Kubuntu 26.04
+    validations:
+      required: true
+  - type: input
+    id: plasma
+    attributes:
+      label: Plasma version and session
+      description: Output of `plasmashell --version` and Wayland or X11
+      placeholder: plasmashell 6.6.7, Wayland
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Screenshots help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Installer output, or `journalctl --user -b | grep -i nightcity`
+      render: shell

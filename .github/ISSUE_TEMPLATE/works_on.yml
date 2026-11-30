@@ -1,0 +1,15 @@
+name: Works on my machine
+description: Report a distro / hardware where the theme works, to grow the tested list
+labels: [tested]
+body:
+  - type: input
+    id: distro
+    attributes:
+      label: Distro, Plasma version, session
+      placeholder: EndeavourOS, Plasma 6.6, Wayland
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / screenshot
