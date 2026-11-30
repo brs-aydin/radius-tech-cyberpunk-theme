@@ -145,14 +145,14 @@ Rectangle {
         onWidthChanged: requestPaint(); onHeightChanged: requestPaint()
     }
 
-    // corner brackets
+    // corner brackets: kept inside the 60px outer margin so they never cross any text
     Repeater {
         model: [[1, 1], [-1, 1], [1, -1], [-1, -1]]
         Item {
-            x: modelData[0] > 0 ? 24 * root.s : root.width - 24 * root.s
-            y: modelData[1] > 0 ? 24 * root.s : root.height - 54 * root.s
-            Rectangle { color: root.cY; width: 90 * root.s; height: 4 * root.s; x: modelData[0] > 0 ? 0 : -width; y: modelData[1] > 0 ? 0 : -height }
-            Rectangle { color: root.cY; width: 4 * root.s; height: 90 * root.s; x: modelData[0] > 0 ? 0 : -width; y: modelData[1] > 0 ? 0 : -height }
+            x: modelData[0] > 0 ? 14 * root.s : root.width - 14 * root.s
+            y: modelData[1] > 0 ? 14 * root.s : root.height - 44 * root.s
+            Rectangle { color: root.cY; width: 38 * root.s; height: 3 * root.s; x: modelData[0] > 0 ? 0 : -width; y: modelData[1] > 0 ? 0 : -height }
+            Rectangle { color: root.cY; width: 3 * root.s; height: 38 * root.s; x: modelData[0] > 0 ? 0 : -width; y: modelData[1] > 0 ? 0 : -height }
         }
     }
 
