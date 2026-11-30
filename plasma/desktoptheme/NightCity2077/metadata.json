@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Id": "NightCity2077",
+        "Name": "Night City 2077",
+        "Description": "Sharp Cyberpunk 2077 style panel",
+        "Version": "2.0",
+        "License": "GPL-2.0+"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

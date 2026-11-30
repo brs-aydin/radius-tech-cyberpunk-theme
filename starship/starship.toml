@@ -1,0 +1,58 @@
+# Night City 2077 prompt
+add_newline = true
+format = """
+[▌](#fcee0a)[ $username@$hostname ](bg:#fcee0a fg:#08080c bold)[](fg:#fcee0a bg:#1a1620)$directory[](fg:#1a1620)$git_branch$git_status$python$nodejs$rust$cmd_duration$status
+$character"""
+
+[username]
+show_always = true
+format = "[$user]($style)"
+style_user = "bg:#fcee0a fg:#08080c bold"
+style_root = "bg:#ff003c fg:#ffffff bold"
+
+[hostname]
+ssh_only = false
+format = "[$hostname]($style)"
+style = "bg:#fcee0a fg:#08080c bold"
+
+[directory]
+format = "[ $path ]($style)[$read_only]($read_only_style)"
+style = "bg:#1a1620 fg:#5ef6ff"
+read_only = " 󰌾"
+read_only_style = "bg:#1a1620 fg:#ff003c"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = " [ $branch]($style)"
+style = "fg:#fcee0a"
+
+[git_status]
+format = "[ $all_status$ahead_behind]($style)"
+style = "fg:#ff003c"
+
+[python]
+format = " [ $version]($style)"
+style = "fg:#1ef0a0"
+
+[nodejs]
+format = " [ $version]($style)"
+style = "fg:#1ef0a0"
+
+[rust]
+format = " [ $version]($style)"
+style = "fg:#ff6056"
+
+[cmd_duration]
+min_time = 2000
+format = " [ $duration]($style)"
+style = "fg:#964844"
+
+[status]
+disabled = false
+format = " [✖ $status]($style)"
+style = "fg:#ff003c bold"
+
+[character]
+success_symbol = "[ >](bold #5ef6ff)"
+error_symbol = "[ >](bold #ff003c)"

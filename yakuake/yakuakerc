@@ -1,0 +1,10 @@
+[Desktop Entry]
+DefaultProfile=NightCity2077.profile
+
+[Window]
+Height=55
+Width=100
+KeepOpen=false
+
+[Animation]
+Frames=10

@@ -1,0 +1,11 @@
+{
+    "KPlugin": {
+        "Id": "org.nightcity.hud",
+        "Name": "Night City HUD",
+        "Description": "Animated Cyberpunk 2077 style HUD with live system info",
+        "License": "GPL-2.0+",
+        "Version": "2.0"
+    },
+    "KPackageStructure": "Plasma/Wallpaper",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
