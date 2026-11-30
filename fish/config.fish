@@ -37,7 +37,19 @@ if status is-interactive
         alias la  "eza -la --icons --git --group-directories-first"
         alias tree "eza --tree --icons"
     end
-    type -q batcat; and alias cat "batcat --paging=never --theme=ansi"
-    type -q batcat; and alias bat "batcat --theme=ansi"
-    alias update "sudo apt update; and sudo apt upgrade"
+    # bat is called "batcat" on Debian/Ubuntu
+    if type -q bat
+        alias cat "bat --paging=never --theme=ansi"
+    else if type -q batcat
+        alias cat "batcat --paging=never --theme=ansi"
+        alias bat "batcat --theme=ansi"
+    end
+    # system update shortcut for whichever package manager exists
+    if type -q apt
+        alias update "sudo apt update; and sudo apt upgrade"
+    else if type -q pacman
+        alias update "sudo pacman -Syu"
+    else if type -q dnf
+        alias update "sudo dnf upgrade"
+    end
 end

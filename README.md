@@ -84,10 +84,19 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 
 ## Requirements
 
-- **KDE Plasma 6** (tested on Kubuntu 26.04 LTS, Plasma 6.6, Wayland session)
-- `apt`-based distro for the automatic package install (Ubuntu / Kubuntu / KDE neon / Debian). On other distros, run with `--no-packages` and install the packages yourself.
-- `curl` and `git` (used to fetch fonts and icons)
+- **KDE Plasma 6**
 - `sudo` rights, only for package installation and the login screen
+- `curl` and `git` (used to fetch fonts and icons)
+
+| Distro | Package install | Status |
+|---|---|---|
+| Kubuntu / Ubuntu / KDE neon / Debian | `apt` | ✅ Tested on Kubuntu 26.04 LTS, Plasma 6.6, Wayland |
+| Arch Linux / EndeavourOS / Manjaro | `pacman` | ✅ All packages available. Installer verified in a container |
+| Fedora KDE | `dnf` | ⚠️ All packages except `starship`. [Install it manually](https://starship.rs/guide/#step-1-install-starship). Installer verified in a container |
+| openSUSE | `zypper` | 🧪 Supported by the installer, untested |
+| Anything else | n/a | Use `--no-packages` and install the packages yourself |
+
+"Verified in a container" means the installer and HUD data script ran cleanly on that distro. It does not mean a full Plasma session was tested there. If you run it on real hardware, please [open an issue](../../issues/new/choose) with your result.
 
 > **Plasma 5 is not supported.** The HUD wallpaper and login theme use Plasma 6 / Qt 6 APIs.
 

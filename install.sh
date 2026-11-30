@@ -40,16 +40,38 @@ put() {
 }
 apply() { [ "$NO_APPLY" = 1 ] || "$@" || warn "failed: $*"; }
 has() { command -v "$1" >/dev/null 2>&1; }
+# qdbus is named differently across distros (qdbus6 on Debian/Ubuntu/Arch, qdbus-qt6 on Fedora)
+QDBUS="$(command -v qdbus6 || command -v qdbus-qt6 || command -v qdbus || echo qdbus6)"
+CHANGEICONS="$(ls /usr/lib/*/libexec/plasma-changeicons /usr/libexec/plasma-changeicons /usr/lib/libexec/plasma-changeicons 2>/dev/null | head -1 || true)"
 
 # ---------------------------------------------------------------- packages
 if [ "$PACKAGES" = 1 ]; then
-  step "Installing packages (sudo)"
   pkgs=(curl git)
   [ "$TERMINAL" = 1 ] && pkgs+=(kitty yakuake fish starship fzf bat eza zoxide btop fastfetch)
-  sudo apt-get update -q
+  if has apt-get; then
+    step "Installing packages with apt (sudo)"
+    sudo apt-get update -q
+    pkg_install() { sudo apt-get install -y -q "$1" >/dev/null; }
+  elif has pacman; then
+    step "Installing packages with pacman (sudo)"
+    sudo pacman -Sy --noconfirm >/dev/null
+    pkg_install() { sudo pacman -S --needed --noconfirm "$1" >/dev/null; }
+  elif has dnf; then
+    step "Installing packages with dnf (sudo)"
+    pkg_install() { sudo dnf install -y -q "$1" >/dev/null; }
+  elif has zypper; then
+    step "Installing packages with zypper (sudo)"
+    pkg_install() { sudo zypper --non-interactive install "$1" >/dev/null; }
+  else
+    warn "no supported package manager found (apt, pacman, dnf, zypper); install these yourself: ${pkgs[*]}"
+    pkg_install() { return 1; }
+  fi
   for p in "${pkgs[@]}"; do
-    sudo apt-get install -y -q "$p" >/dev/null && info "$p" || warn "could not install $p"
+    pkg_install "$p" && info "$p" || warn "could not install $p (not in your repos? install it manually)"
   done
+  if [ "$TERMINAL" = 1 ] && ! has starship; then
+    warn "starship is not packaged on this distro (e.g. Fedora): see https://starship.rs/guide/#step-1-install-starship"
+  fi
 fi
 
 # ---------------------------------------------------------------- fonts
@@ -85,7 +107,7 @@ if [ "$NO_APPLY" != 1 ]; then
   kwriteconfig6 --file kdeglobals --group General --key fixed "Share Tech Mono,11,-1,5,50,0,0,0,0,0"
   kwriteconfig6 --file kdeglobals --group WM --key activeFont "Rajdhani,11,-1,5,75,0,0,0,0,0,Bold"
   kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme Breeze_Light
-  qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+  "$QDBUS" org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
 fi
 
 # ---------------------------------------------------------------- icons
@@ -105,7 +127,7 @@ if [ "$ICONS" = 1 ]; then
   done < <(find "$DATA/icons/Papirus" -path '*/places/*' -type l \( -lname 'folder-blue*' -o -lname 'user-blue*' \) 2>/dev/null)
   info "$n folder icons switched to yellow"
   [ "$NO_APPLY" = 1 ] || kwriteconfig6 --file kdeglobals --group Icons --key Theme Papirus-Dark
-  [ "$NO_APPLY" = 1 ] || /usr/lib/x86_64-linux-gnu/libexec/plasma-changeicons Papirus-Dark >/dev/null 2>&1 || true
+  [ "$NO_APPLY" = 1 ] || [ -z "$CHANGEICONS" ] || "$CHANGEICONS" Papirus-Dark >/dev/null 2>&1 || true
 fi
 
 # ---------------------------------------------------------------- wallpaper
@@ -115,7 +137,7 @@ put "$DIR/plasma/wallpapers/org.nightcity.hud" "$DATA/plasma/wallpapers/org.nigh
 put "$DIR/wallpaper/radius-tech.png" "$DATA/wallpapers/radius-tech.png"
 if [ "$NO_APPLY" != 1 ]; then
   plasma-apply-wallpaperimage "$DATA/wallpapers/radius-tech.png" >/dev/null || true
-  qdbus6 org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+  "$QDBUS" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
     'desktops().forEach(function(d){d.wallpaperPlugin="org.nightcity.hud"});
      panels().forEach(function(p){p.height=30; p.floating=false;});' >/dev/null || warn "could not switch wallpaper/panel"
 fi

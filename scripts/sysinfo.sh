@@ -12,7 +12,7 @@ read -r l1 l2 l3 pr _ < /proc/loadavg; echo "load=$l1 $l2 $l3"; echo "procs=${pr
 fans=""; for h in /sys/class/hwmon/hwmon*; do [ "$(cat $h/name)" = asus ] && for f in $h/fan*_input; do fans="$fans $(cat $f)"; done; done
 echo "fans=${fans# }"
 b=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -1); [ -n "$b" ] && echo "bat=$(cat $b/capacity) $(cat $b/status)"
-echo "host=$(hostname)"; echo "user=$USER"; echo "kernel=$(uname -r)"; echo "cores=$(nproc)"
+echo "host=$(cat /proc/sys/kernel/hostname)"; echo "user=${USER:-$(id -un)}"; echo "kernel=$(uname -r)"; echo "cores=$(nproc)"
 echo "ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{print $2" "$4}' | head -1)"
 ps -eo pcpu,pmem,comm --sort=-pcpu --no-headers | grep -vE " (ps|sysinfo.sh|bash|sh|awk|head|grep)$" | head -6 | awk '{print "top="$1" "$2" "$3}'
-journalctl -n 6 -o short --no-pager -q 2>/dev/null | cut -c17- | sed "s/^$(hostname) //" | sed -E "s/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/XX:XX:XX:XX:XX:XX/g" | cut -c1-80 | sed "s/^/log=/"
+journalctl -n 6 -o short --no-pager -q 2>/dev/null | cut -c17- | sed "s/^$(cat /proc/sys/kernel/hostname) //" | sed -E "s/([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}/XX:XX:XX:XX:XX:XX/g" | cut -c1-80 | sed "s/^/log=/"
