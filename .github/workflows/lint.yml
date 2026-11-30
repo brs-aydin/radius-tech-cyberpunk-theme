@@ -39,6 +39,8 @@ jobs:
 
       - name: installer dry run (files only, no session changes)
         run: |
+          # runners set XDG_* to the real home; unset them so the installer uses the temp HOME
+          unset XDG_CONFIG_HOME XDG_DATA_HOME
           export HOME="$(mktemp -d)"
           NO_APPLY=1 bash install.sh --no-packages --no-sddm --no-icons
           test -f "$HOME/.local/share/plasma/wallpapers/org.nightcity.hud/contents/ui/main.qml"
