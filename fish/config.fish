@@ -1,8 +1,8 @@
 # Night City 2077 — fish
 if status is-interactive
-    # greeting: short NC-OS banner
+    # greeting: short RD-OS banner
     function fish_greeting
-        set_color -b fcee0a 08080c --bold; echo -n " NC-OS // "(whoami)"@"(hostname)" "; set_color normal
+        set_color -b fcee0a 08080c --bold; echo -n " RD-OS // "(whoami)"@"(hostname)" "; set_color normal
         set_color 964844; echo "  "(date "+%Y.%m.%d %H:%M")"  ::  uptime "(uptime -p | string replace 'up ' '')
         set_color normal
     end
