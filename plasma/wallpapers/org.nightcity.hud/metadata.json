@@ -1,10 +1,16 @@
 {
     "KPlugin": {
         "Id": "org.nightcity.hud",
-        "Name": "Night City HUD",
-        "Description": "Animated Cyberpunk 2077 style HUD with live system info",
-        "License": "GPL-2.0+",
-        "Version": "2.0"
+        "Name": "Radius Tech HUD",
+        "Description": "Animated Cyberpunk 2077-inspired HUD wallpaper with live system data",
+        "License": "MIT",
+        "Version": "1.1.0",
+        "Authors": [
+            {
+                "Name": "Baris Aydin"
+            }
+        ],
+        "Website": "https://github.com/brs-aydin/radius-tech-cyberpunk-theme"
     },
     "KPackageStructure": "Plasma/Wallpaper",
     "X-Plasma-API-Minimum-Version": "6.0"

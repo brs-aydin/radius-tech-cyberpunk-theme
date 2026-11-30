@@ -1,5 +1,5 @@
 #!/bin/bash
-# Outputs key=value lines of live system info for the Night City HUD wallpaper
+# Outputs key=value lines of live system info for the Radius Tech HUD wallpaper
 read -r _ u n s i w x y z _ < /proc/stat
 echo "cpu=$((u+n+s+x+y+z)) $((i+w))"
 awk '/^MemTotal/{t=$2}/^MemAvailable/{a=$2}/^SwapTotal/{st=$2}/^SwapFree/{sf=$2}END{print "mem="t-a" "t; print "swap="st-sf" "st}' /proc/meminfo

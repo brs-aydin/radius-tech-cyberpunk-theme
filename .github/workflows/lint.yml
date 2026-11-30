@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: shellcheck
-        run: shellcheck -S warning install.sh scripts/sysinfo.sh
+        run: shellcheck -S warning install.sh plasma/wallpapers/org.nightcity.hud/contents/code/sysinfo.sh
 
       - name: fish syntax
         run: |
@@ -31,7 +31,7 @@ jobs:
 
       - name: sysinfo.sh produces every field the HUD reads
         run: |
-          out="$(bash scripts/sysinfo.sh)"
+          out="$(bash plasma/wallpapers/org.nightcity.hud/contents/code/sysinfo.sh)"
           echo "$out" | head -20
           for k in cpu mem swap net disk uptime load procs host user kernel cores; do
             echo "$out" | grep -q "^$k=" || { echo "missing field: $k"; exit 1; }

@@ -1,4 +1,4 @@
-// Night City HUD — animated Cyberpunk 2077 style wallpaper with live system data
+// Radius Tech HUD — animated Cyberpunk 2077-inspired wallpaper with live system data
 import QtQuick
 import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
@@ -22,8 +22,14 @@ Rectangle {
     readonly property color cC: "#5ef6ff"
     readonly property color cDim: "#964844"
     readonly property color cBg: "#08080c"
-    readonly property string mono: "Share Tech Mono"
-    readonly property string head: "Rajdhani"
+    // fonts ship inside the package, so the HUD looks right even without them installed
+    FontLoader { id: fHeadBold; source: "../fonts/Rajdhani-Bold.ttf" }
+    FontLoader { id: fHeadMed;  source: "../fonts/Rajdhani-Medium.ttf" }
+    FontLoader { id: fMono;     source: "../fonts/ShareTechMono-Regular.ttf" }
+    readonly property string mono: fMono.status === FontLoader.Ready ? fMono.name : "Share Tech Mono"
+    readonly property string head: fHeadBold.status === FontLoader.Ready ? fHeadBold.name : "Rajdhani"
+    // data script also ships inside the package (contents/code/sysinfo.sh)
+    readonly property string scriptPath: decodeURIComponent(Qt.resolvedUrl("../code/sysinfo.sh").toString().replace(/^file:\/\//, ""))
     readonly property real s: Math.min(width / 1366, height / 768)
     readonly property int histLen: 60
     property int tick: 0          // drives ring rotation
@@ -120,7 +126,7 @@ Rectangle {
     P5Support.DataSource {
         id: exec
         engine: "executable"
-        readonly property string cmd: "bash $HOME/.local/share/nightcity/sysinfo.sh"
+        readonly property string cmd: "bash '" + root.scriptPath.replace(/'/g, "'\\''") + "'"
         connectedSources: [cmd]
         interval: root.interval
         onNewData: (sourceName, data) => root.parse(data["stdout"] || "")

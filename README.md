@@ -145,8 +145,7 @@ Example: theme the desktop only, without touching your terminal or login screen:
 ~/.local/share/
 ├── color-schemes/NightCity2077.colors        # color scheme
 ├── plasma/desktoptheme/NightCity2077/        # sharp panel with yellow edge
-├── plasma/wallpapers/org.nightcity.hud/      # live HUD wallpaper (QML)
-├── nightcity/sysinfo.sh                      # data source for the HUD
+├── plasma/wallpapers/org.nightcity.hud/      # live HUD wallpaper (QML + data script + fonts)
 ├── wallpapers/radius-tech.png                # static fallback wallpaper
 ├── fonts/rd-os/                              # Rajdhani, Share Tech Mono, Nerd symbols
 ├── icons/Papirus, Papirus-Dark               # icons (yellow folders)
@@ -169,7 +168,7 @@ Everything except the login screen lives in your home directory, so **normal sys
 
 ## The live HUD wallpaper
 
-The wallpaper is a native Plasma wallpaper plugin written in QML (`org.nightcity.hud`). Every 3 seconds it reads data from `sysinfo.sh`, which only reads `/proc`, `/sys`, `df`, `ps` and `journalctl`. Nothing is sent anywhere.
+The wallpaper is a native Plasma wallpaper plugin written in QML (`org.nightcity.hud`). Every 3 seconds it reads data from its bundled `contents/code/sysinfo.sh`, which only reads `/proc`, `/sys`, `df`, `ps` and `journalctl`. Nothing is sent anywhere.
 
 | Area | Shows |
 |---|---|
@@ -191,7 +190,7 @@ Measured overhead is about **4 % of one CPU core** in `plasmashell`.
 
 **Privacy:** MAC addresses in the log panel are masked as `XX:XX:XX:XX:XX:XX`. That way, screenshots and screen shares don't leak device IDs.
 
-To switch between the HUD and the static image: *right-click the desktop → Configure Desktop and Wallpaper → Wallpaper type* → **Night City HUD** or **Image**.
+To switch between the HUD and the static image: *right-click the desktop → Configure Desktop and Wallpaper → Wallpaper type* → **Radius Tech HUD** or **Image**.
 
 ---
 
@@ -227,7 +226,7 @@ User and host sit in a yellow block, followed by the path, git branch and status
 ## Customizing
 
 **Change the title, tag or hide the log.** No file editing is needed.
-*Right-click the desktop → Configure Desktop and Wallpaper → Night City HUD*:
+*Right-click the desktop → Configure Desktop and Wallpaper → Radius Tech HUD*:
 
 | Setting | Default | Effect |
 |---|---|---|

@@ -132,7 +132,6 @@ fi
 
 # ---------------------------------------------------------------- wallpaper
 step "Wallpapers: live HUD + static fallback"
-put "$DIR/scripts/sysinfo.sh" "$DATA/nightcity/sysinfo.sh"; chmod +x "$DATA/nightcity/sysinfo.sh"
 put "$DIR/plasma/wallpapers/org.nightcity.hud" "$DATA/plasma/wallpapers/org.nightcity.hud"
 put "$DIR/wallpaper/radius-tech.png" "$DATA/wallpapers/radius-tech.png"
 if [ "$NO_APPLY" != 1 ]; then
