@@ -27,6 +27,8 @@ jobs:
           for f in glob.glob('plasma/**/*.xml', recursive=True) + glob.glob('plasma/**/*.svg', recursive=True):
               ET.parse(f); print('ok', f)
           tomllib.load(open('starship/starship.toml', 'rb')); print('ok starship.toml')
+          for f in glob.glob('vscode/**/*.json', recursive=True):
+              json.load(open(f)); print('ok', f)
           PY
 
       - name: JavaScript syntax (KWin effect)

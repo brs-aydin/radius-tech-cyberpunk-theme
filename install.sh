@@ -176,6 +176,15 @@ if [ "$TERMINAL" = 1 ]; then
   fi
 fi
 
+# ---------------------------------------------------------------- editors
+for ext in "$HOME/.vscode/extensions" "$HOME/.vscode-oss/extensions"; do
+  if [ -d "$ext" ]; then
+    step "VS Code theme → $ext"
+    put "$DIR/vscode/rd-os-theme" "$ext/brs-aydin.rd-os-theme-1.0.0"
+    info "select it with Ctrl+K Ctrl+T → RD-OS // Radius Tech"
+  fi
+done
+
 # ---------------------------------------------------------------- login screen
 if [ "$SDDM" = 1 ]; then
   step "SDDM login theme (sudo)"
