@@ -49,7 +49,7 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 | **Color scheme** | `Night City 2077`. Coral text on black, cyan selections and a yellow active title bar. GTK apps (Chrome, Firefox, GIMP…) follow it through Breeze GTK. |
 | **Window decoration** | `RD-OS`: flat, sharp title bars with a **cut top-right corner**, uppercase Rajdhani titles, HUD tick marks, and a red hover on close. |
 | **Glitch animation** | KWin effect `RD-OS Glitch`. Windows flash and jitter in, and switch off like a CRT when closed. It replaces the default *Scale* animation and can be changed in *System Settings → Window Management → Desktop Effects*. |
-| **VS Code / VSCodium** | `RD-OS // Radius Tech` color theme with yellow tabs and status bar and the same palette for syntax and the terminal. Installed automatically if VS Code or VSCodium is present. |
+| **VS Code / VSCodium** | `RD-OS // Radius Tech` color theme tuned for long sessions: black UI with red accents, yellow only for the active tab, and readable warm text. Installed automatically if VS Code or VSCodium is present. |
 | **Panel theme** | Thin (30 px), non-floating panel with sharp corners and a neon-yellow top edge. |
 | **Login screen** | Custom SDDM theme: `RD-OS // AUTHENTICATION` panel with a **JACK IN** button. The panel shakes on a wrong password. |
 | **Fonts** | [Rajdhani](https://fonts.google.com/specimen/Rajdhani) for the UI, [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) for terminals. |

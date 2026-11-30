@@ -2,7 +2,7 @@
   "name": "rd-os-theme",
   "displayName": "RD-OS // Radius Tech",
   "description": "Cyberpunk 2077-inspired dark theme: neon yellow, coral and cyan on black. Part of the RD-OS KDE theme.",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "publisher": "brs-aydin",
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/brs-aydin/radius-tech-cyberpunk-theme" },

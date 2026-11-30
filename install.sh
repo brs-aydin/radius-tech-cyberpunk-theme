@@ -177,11 +177,18 @@ if [ "$TERMINAL" = 1 ]; then
 fi
 
 # ---------------------------------------------------------------- editors
-for ext in "$HOME/.vscode/extensions" "$HOME/.vscode-oss/extensions"; do
-  if [ -d "$ext" ]; then
-    step "VS Code theme → $ext"
-    put "$DIR/vscode/rd-os-theme" "$ext/brs-aydin.rd-os-theme-1.0.0"
-    info "select it with Ctrl+K Ctrl+T → RD-OS // Radius Tech"
+# install through the editor's own CLI so it is registered (plain folder copies are ignored by recent VS Code)
+for cli in code codium; do
+  if has "$cli"; then
+    step "VS Code theme ($cli)"
+    vsix="$(mktemp -d)/rd-os-theme.vsix"
+    if python3 "$DIR/vscode/build-vsix.py" "$DIR/vscode/rd-os-theme" "$vsix" >/dev/null && \
+       [ "$NO_APPLY" != 1 ] && "$cli" --install-extension "$vsix" --force >/dev/null 2>&1; then
+      info "installed; select it with Ctrl+K Ctrl+T → RD-OS // Radius Tech"
+    else
+      [ "$NO_APPLY" = 1 ] || warn "could not install the VS Code theme with $cli"
+    fi
+    rm -rf "$(dirname "$vsix")"
   fi
 done
 
