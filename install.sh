@@ -91,15 +91,18 @@ fi
 fc-cache -f "$FD" >/dev/null
 
 # ---------------------------------------------------------------- plasma look
-step "Color scheme, panel theme, window style"
+step "Color scheme, panel theme, window decoration, GTK"
 put "$DIR/colors/NightCity2077.colors" "$DATA/color-schemes/NightCity2077.colors"
 put "$DIR/plasma/desktoptheme/NightCity2077" "$DATA/plasma/desktoptheme/NightCity2077"
+put "$DIR/kwin/decoration/kwin4_decoration_qml_rdos" "$DATA/kwin/decorations/kwin4_decoration_qml_rdos"
 apply plasma-apply-colorscheme NightCity2077
 apply plasma-apply-desktoptheme NightCity2077
 if [ "$NO_APPLY" != 1 ]; then
   kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
-  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.breeze
-  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Breeze
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme kwin4_decoration_qml_rdos
+  # GTK apps (Chrome, Firefox, GIMP...) follow the color scheme through Breeze GTK
+  "$QDBUS" org.kde.GtkConfig /GtkConfig org.kde.GtkConfig.setGtkTheme Breeze >/dev/null 2>&1 || true
   kwriteconfig6 --file kdeglobals --group General --key font "Rajdhani,11,-1,5,57,0,0,0,0,0,Medium"
   kwriteconfig6 --file kdeglobals --group General --key menuFont "Rajdhani,11,-1,5,57,0,0,0,0,0,Medium"
   kwriteconfig6 --file kdeglobals --group General --key toolBarFont "Rajdhani,10,-1,5,57,0,0,0,0,0,Medium"

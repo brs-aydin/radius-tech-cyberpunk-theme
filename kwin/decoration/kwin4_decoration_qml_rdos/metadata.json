@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "KWin/Decoration",
+    "KPlugin": {
+        "Authors": [ { "Name": "Baris Aydin" } ],
+        "Description": "Sharp cyberpunk window decoration with a cut-corner title bar (RD-OS)",
+        "Id": "kwin4_decoration_qml_rdos",
+        "License": "MIT",
+        "Name": "RD-OS",
+        "Version": "1.0.0",
+        "Website": "https://github.com/brs-aydin/radius-tech-cyberpunk-theme"
+    }
+}
