@@ -17,6 +17,8 @@ Inspired by the in-game computer terminals of *Cyberpunk 2077*.
 
 <sub>The wallpaper is live: every number, graph and log line above is real system data.</sub>
 
+![Full setup with themed windows](screenshots/rice.png)
+
 </div>
 
 ---
