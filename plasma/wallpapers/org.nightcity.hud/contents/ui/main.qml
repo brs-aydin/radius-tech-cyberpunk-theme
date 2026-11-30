@@ -4,8 +4,14 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
 
 WallpaperItem {
+    id: wp
 Rectangle {
     id: root
+    // user settings (Configure Desktop and Wallpaper)
+    readonly property var cfg: wp.configuration
+    readonly property string titleText: ((cfg && cfg.Title) ? cfg.Title : "RADIUS TECH").toUpperCase()
+    readonly property string tagText: ((cfg && cfg.Tag) ? cfg.Tag : "RD-OS").toUpperCase()
+    readonly property bool showLog: cfg ? cfg.ShowLog !== false : true
     anchors.fill: parent
     color: "#08080c"
     clip: true
@@ -164,11 +170,14 @@ Rectangle {
                 }
                 onWidthChanged: requestPaint()
             }
-            Text { id: title; x: 22 * root.s; y: 4 * root.s; text: "RADIUS TECH"; color: root.cBg; font.family: root.head; font.weight: Font.Bold; font.styleName: "Bold"; font.pixelSize: 88 * root.s }
+            TextMetrics { id: titleMetrics; text: root.titleText; font.family: root.head; font.weight: Font.Bold; font.styleName: "Bold"; font.pixelSize: 88 * root.s }
+            // shrink long titles so they always fit inside the slab
+            Text { id: title; x: 22 * root.s; y: 4 * root.s + (88 * root.s - font.pixelSize) / 2; text: root.titleText; color: root.cBg; font.family: root.head; font.weight: Font.Bold; font.styleName: "Bold"
+                font.pixelSize: Math.max(24 * root.s, Math.min(88 * root.s, 88 * root.s * (slab.width - 70 * root.s) / Math.max(1, titleMetrics.advanceWidth))) }
             Text { x: title.x + glitch.dx; y: title.y; text: title.text; color: root.cRed; opacity: glitch.on ? 0.9 : 0; font: title.font }
             Text { x: title.x - glitch.dx; y: title.y + 3; text: title.text; color: root.cC; opacity: glitch.on ? 0.7 : 0; font: title.font }
             Text { x: 24 * root.s; y: 100 * root.s; color: root.cBg; font.family: root.mono; font.pixelSize: 20 * root.s
-                text: "RD-OS // " + root.user.toUpperCase() + "@" + root.host.toUpperCase() }
+                text: root.tagText + " // " + root.user.toUpperCase() + "@" + root.host.toUpperCase() }
             Row { x: parent.width - 110 * root.s; y: 104 * root.s; spacing: 5 * root.s
                 Repeater { model: 6; Rectangle { width: 9 * root.s; height: 22 * root.s; color: root.cBg
                     opacity: index < Math.ceil(root.cpuPct / 17) ? 1 : 0.25 } } }
@@ -210,6 +219,7 @@ Rectangle {
 
         // log
         Column {
+            visible: root.showLog
             y: sysinfo.y + sysinfo.height + 26 * root.s; width: parent.width; spacing: 4 * root.s
             Text { text: "// SYS.LOG  ::  LIVE"; color: root.cC; font.family: root.mono; font.pixelSize: 18 * root.s }
             Rectangle { width: parent.width; height: 2 * root.s; color: root.cRed }
