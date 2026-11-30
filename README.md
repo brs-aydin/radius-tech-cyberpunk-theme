@@ -7,6 +7,8 @@
 Black, neon yellow, coral red and cyan, sharp corners everywhere, and a wallpaper that shows live system data.<br>
 Inspired by the in-game computer terminals of *Cyberpunk 2077*.
 
+<sub>Built with the help of an AI assistant (Claude by Anthropic). Design direction, testing on real hardware and final decisions by Baris Aydin.</sub>
+
 [![Release](https://img.shields.io/github/v/release/brs-aydin/radius-tech-cyberpunk-theme?color=fcee0a&labelColor=08080c&style=flat-square)](https://github.com/brs-aydin/radius-tech-cyberpunk-theme/releases)
 [![KDE Plasma 6](https://img.shields.io/badge/KDE_Plasma-6-5ef6ff?logo=kde&logoColor=5ef6ff&labelColor=08080c&style=flat-square)](https://kde.org/plasma-desktop/)
 [![lint](https://img.shields.io/github/actions/workflow/status/brs-aydin/radius-tech-cyberpunk-theme/lint.yml?label=lint&labelColor=08080c&color=1ef0a0&style=flat-square)](https://github.com/brs-aydin/radius-tech-cyberpunk-theme/actions/workflows/lint.yml)
@@ -307,5 +309,7 @@ sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/nightcity2077
 - **Glyphs:** [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) symbols, MIT, downloaded at install time.
 
 The theme's own code and artwork are released under the [MIT License](LICENSE).
+
+**AI disclosure:** most of the code in this repository was written with the help of an AI assistant (Claude by Anthropic). Baris Aydin set the direction, made the design decisions, and tested everything on real hardware: an ASUS VivoBook with an AMD A9-9425. If you spot something wrong, please [open an issue](../../issues/new/choose).
 
 *This is a fan-made theme inspired by the visual style of Cyberpunk 2077. It is not affiliated with or endorsed by CD PROJEKT RED and contains no assets from the game.*

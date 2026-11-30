@@ -20,4 +20,6 @@ Preview without logging out:
 Matches the Radius Tech HUD live wallpaper. Full theme:
 https://github.com/brs-aydin/radius-tech-cyberpunk-theme
 
+Built with the help of an AI assistant (Claude by Anthropic). Design direction, testing on real hardware and final decisions by Baris Aydin.
+
 Fan-made, inspired by the visual style of Cyberpunk 2077. Not affiliated with CD PROJEKT RED.

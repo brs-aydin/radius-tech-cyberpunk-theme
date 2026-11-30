@@ -11,3 +11,6 @@ Description: Night City 2077 colors. Backgrounds #08080c, text coral #ff6056, se
 ## Konsole Color Scheme (Konsole Color Schemes)
 Short: Cyberpunk terminal colors with a matching profile.
 Description: Black background, coral text, cyan cursor and a neon 16-color palette. Includes a profile set to Share Tech Mono 12 with 10 px margins. Extract both files into ~/.local/share/konsole/.
+
+## Note for every listing
+Built with the help of an AI assistant (Claude by Anthropic). Design direction, testing on real hardware and final decisions by Baris Aydin.

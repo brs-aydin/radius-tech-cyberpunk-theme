@@ -16,3 +16,6 @@ Upload each one at https://store.kde.org → *Add Product*, using the texts belo
 | `rd-os-vscode-theme-<ver>.vsix` | (VS Code Marketplace / Open VSX, optional) |
 
 Screenshots to upload: `../screenshots/vscode.png` (VS Code theme), `../screenshots/splash.png`, `../screenshots/hud-1440p.png`, `../screenshots/rice.png`, `../screenshots/login.png`, `../screenshots/terminal.png`.
+
+Add this line to every listing description:
+> Built with the help of an AI assistant (Claude by Anthropic). Design direction, testing on real hardware and final decisions by Baris Aydin.

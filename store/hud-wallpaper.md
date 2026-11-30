@@ -37,6 +37,8 @@ https://github.com/brs-aydin/radius-tech-cyberpunk-theme
 
 Fan-made, inspired by the visual style of Cyberpunk 2077. Not affiliated with CD PROJEKT RED. Contains no game assets.
 
+Built with the help of an AI assistant (Claude by Anthropic). Design direction, testing on real hardware and final decisions by Baris Aydin.
+
 ## Changelog
 1.1.1: Corner brackets no longer overlap text.
 1.1.0: Settings page (title, tag, log toggle), bundled fonts and data script, MAC masking, auto-fitting title.
