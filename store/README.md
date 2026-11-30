@@ -15,4 +15,4 @@ Upload each one at https://store.kde.org → *Add Product*, using the texts belo
 | `rd-os-glitch-effect-<ver>.tar.gz` | KWin Effects (Plasma 6) |
 | `rd-os-vscode-theme-<ver>.vsix` | (VS Code Marketplace / Open VSX, optional) |
 
-Screenshots to upload: `../screenshots/splash.png`, `../screenshots/hud-1440p.png`, `../screenshots/rice.png`, `../screenshots/login.png`, `../screenshots/terminal.png`.
+Screenshots to upload: `../screenshots/vscode.png` (VS Code theme), `../screenshots/splash.png`, `../screenshots/hud-1440p.png`, `../screenshots/rice.png`, `../screenshots/login.png`, `../screenshots/terminal.png`.

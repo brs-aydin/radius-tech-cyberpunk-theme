@@ -79,6 +79,11 @@ The HUD is resolution-independent and scales to any screen. [Full-size image](sc
 ### Terminal: kitty + fish + starship + fastfetch
 ![Terminal](screenshots/terminal.png)
 
+### VS Code with the RD-OS theme
+Black UI with red accents, so there are no large yellow areas to tire your eyes on long sessions: yellow keywords, cyan functions, green strings and muted italic comments.
+
+![VS Code](screenshots/vscode.png)
+
 ### btop with the matching theme
 ![btop](screenshots/btop.png)
 
