@@ -31,8 +31,10 @@ jobs:
               json.load(open(f)); print('ok', f)
           PY
 
-      - name: JavaScript syntax (KWin effect)
-        run: node --check kwin/effect/rdos_glitch/contents/code/main.js
+      - name: JavaScript syntax (KWin effect, desktop layout)
+        run: |
+          node --check kwin/effect/rdos_glitch/contents/code/main.js
+          node --check plasma/look-and-feel/org.radiustech.rdos/contents/layouts/org.kde.plasma.desktop-layout.js
 
       - name: sysinfo.sh produces every field the HUD reads
         run: |

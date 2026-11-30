@@ -47,6 +47,8 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 |---|---|
 | **Live HUD wallpaper** | Animated wallpaper with *real* data: CPU graph, RAM, swap and disk bars, network traffic, top processes, uptime, fan speed, battery and a live system log. |
 | **Color scheme** | `Night City 2077`. Coral text on black, cyan selections and a yellow active title bar. GTK apps (Chrome, Firefox, GIMP…) follow it through Breeze GTK. |
+| **Global Theme** | `RD-OS // Radius Tech` in *System Settings → Colors & Themes → Global Theme*. It re-applies colors, Plasma style, decoration, icons and cursor in one click. Tick *Use desktop layout from theme* to also get the thin panel and HUD wallpaper. |
+| **Boot splash** | RD-OS boot sequence shown while Plasma starts: yellow header, segmented progress bar and a log that reports OK step by step. |
 | **Window decoration** | `RD-OS`: flat, sharp title bars with a **cut top-right corner**, uppercase Rajdhani titles without the trailing app name (`Home — Dolphin` → `HOME`), HUD tick marks, and a red hover on close. |
 | **Glitch animation** | KWin effect `RD-OS Glitch`. Windows flash and jitter in, and switch off like a CRT when closed. It replaces the default *Scale* animation and can be changed in *System Settings → Window Management → Desktop Effects*. |
 | **VS Code / VSCodium** | `RD-OS // Radius Tech` color theme tuned for long sessions: black UI with red accents, yellow only for the active tab, and readable warm text. Installed automatically if VS Code or VSCodium is present. |
@@ -67,6 +69,9 @@ The HUD is resolution-independent and scales to any screen. [Full-size image](sc
 
 ### On a real 1366×768 laptop, with the panel
 ![Desktop](screenshots/desktop.png)
+
+### Boot splash
+![Boot splash](screenshots/splash.png)
 
 ### Login screen (SDDM)
 ![Login screen](screenshots/login.png)
@@ -150,6 +155,7 @@ Example: theme the desktop only, without touching your terminal or login screen:
 ├── plasma/desktoptheme/NightCity2077/        # sharp panel with yellow edge
 ├── kwin/decorations/kwin4_decoration_qml_rdos/ # cut-corner window decoration (QML)
 ├── kwin/effects/rdos_glitch/                # glitch open / CRT close animation (JS)
+├── plasma/look-and-feel/org.radiustech.rdos/ # Global Theme + boot splash
 ├── plasma/wallpapers/org.nightcity.hud/      # live HUD wallpaper (QML + data script + fonts)
 ├── wallpapers/radius-tech.png                # static fallback wallpaper
 ├── fonts/rd-os/                              # Rajdhani, Share Tech Mono, Nerd symbols

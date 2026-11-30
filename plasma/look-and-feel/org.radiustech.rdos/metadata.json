@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "Baris Aydin" } ],
+        "Description": "Cyberpunk 2077-inspired desktop: live HUD wallpaper, cut-corner windows, glitch animations, RD-OS boot splash",
+        "Id": "org.radiustech.rdos",
+        "License": "MIT",
+        "Name": "RD-OS // Radius Tech",
+        "Version": "1.0.0",
+        "Website": "https://github.com/brs-aydin/radius-tech-cyberpunk-theme"
+    },
+    "Keywords": "cyberpunk;hud;neon;yellow;dark;rd-os;radius tech;",
+    "X-Plasma-APIVersion": "2"
+}

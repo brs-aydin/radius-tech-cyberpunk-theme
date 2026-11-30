@@ -96,6 +96,7 @@ put "$DIR/colors/NightCity2077.colors" "$DATA/color-schemes/NightCity2077.colors
 put "$DIR/plasma/desktoptheme/NightCity2077" "$DATA/plasma/desktoptheme/NightCity2077"
 put "$DIR/kwin/decoration/kwin4_decoration_qml_rdos" "$DATA/kwin/decorations/kwin4_decoration_qml_rdos"
 put "$DIR/kwin/effect/rdos_glitch" "$DATA/kwin/effects/rdos_glitch"
+put "$DIR/plasma/look-and-feel/org.radiustech.rdos" "$DATA/plasma/look-and-feel/org.radiustech.rdos"
 apply plasma-apply-colorscheme NightCity2077
 apply plasma-apply-desktoptheme NightCity2077
 if [ "$NO_APPLY" != 1 ]; then
@@ -111,6 +112,8 @@ if [ "$NO_APPLY" != 1 ]; then
   kwriteconfig6 --file kdeglobals --group General --key fixed "Share Tech Mono,11,-1,5,50,0,0,0,0,0"
   kwriteconfig6 --file kdeglobals --group WM --key activeFont "Rajdhani,11,-1,5,75,0,0,0,0,0,Bold"
   kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme Breeze_Light
+  # RD-OS boot splash (the whole look can also be re-applied from System Settings → Global Theme)
+  kwriteconfig6 --file ksplashrc --group KSplash --key Theme org.radiustech.rdos
   # glitch open/close animation replaces the default "Scale" animation (same exclusive category)
   kwriteconfig6 --file kwinrc --group Plugins --key scaleEnabled false
   kwriteconfig6 --file kwinrc --group Plugins --key fadeEnabled false
