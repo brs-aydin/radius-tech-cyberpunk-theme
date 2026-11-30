@@ -62,6 +62,11 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 
 ## Screenshots
 
+### Glitch window animation
+Windows flash and jitter in, and switch off like an old CRT. Shown at real speed, then at 1/3 speed.
+
+![Glitch animation](screenshots/glitch.gif)
+
 ### HUD wallpaper at 2560×1440
 The HUD is resolution-independent and scales to any screen. [Full-size image](screenshots/hud-1440p.png).
 
