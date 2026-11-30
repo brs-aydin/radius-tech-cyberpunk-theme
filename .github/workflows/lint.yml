@@ -22,12 +22,15 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, glob, tomllib, xml.etree.ElementTree as ET
-          for f in glob.glob('plasma/**/metadata.json', recursive=True):
+          for f in glob.glob('plasma/**/metadata.json', recursive=True) + glob.glob('kwin/**/metadata.json', recursive=True):
               json.load(open(f)); print('ok', f)
           for f in glob.glob('plasma/**/*.xml', recursive=True) + glob.glob('plasma/**/*.svg', recursive=True):
               ET.parse(f); print('ok', f)
           tomllib.load(open('starship/starship.toml', 'rb')); print('ok starship.toml')
           PY
+
+      - name: JavaScript syntax (KWin effect)
+        run: node --check kwin/effect/rdos_glitch/contents/code/main.js
 
       - name: sysinfo.sh produces every field the HUD reads
         run: |

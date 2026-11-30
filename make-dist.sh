@@ -8,6 +8,7 @@ tarit() { tar --sort=name --owner=0 --group=0 --numeric-owner -czf "dist/$1" -C 
 tarit "radius-tech-hud-wallpaper-$V.tar.gz" plasma/wallpapers org.nightcity.hud
 tarit "rd-os-sddm-theme-$V.tar.gz"          sddm               nightcity2077
 tarit "rd-os-window-decoration-$V.tar.gz"  kwin/decoration     kwin4_decoration_qml_rdos
+tarit "rd-os-glitch-effect-$V.tar.gz"     kwin/effect         rdos_glitch
 tarit "rd-os-plasma-style-$V.tar.gz"         plasma/desktoptheme NightCity2077
 cp colors/NightCity2077.colors "dist/NightCity2077.colors"; echo dist/NightCity2077.colors
 # Konsole: drop "Command=fish" so the profile works for people without fish

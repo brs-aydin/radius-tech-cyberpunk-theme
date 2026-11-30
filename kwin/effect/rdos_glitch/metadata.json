@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [ { "Name": "Baris Aydin" } ],
+        "Category": "Window Open/Close Animation",
+        "Description": "Windows glitch in with a flash and jitter, and close like an old CRT switching off (RD-OS)",
+        "EnabledByDefault": false,
+        "Id": "rdos_glitch",
+        "License": "MIT",
+        "Name": "RD-OS Glitch",
+        "Version": "1.0.0",
+        "Website": "https://github.com/brs-aydin/radius-tech-cyberpunk-theme"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}

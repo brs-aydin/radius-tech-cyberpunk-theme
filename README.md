@@ -48,6 +48,7 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 | **Live HUD wallpaper** | Animated wallpaper with *real* data: CPU graph, RAM, swap and disk bars, network traffic, top processes, uptime, fan speed, battery and a live system log. |
 | **Color scheme** | `Night City 2077`. Coral text on black, cyan selections and a yellow active title bar. GTK apps (Chrome, Firefox, GIMP…) follow it through Breeze GTK. |
 | **Window decoration** | `RD-OS`: flat, sharp title bars with a **cut top-right corner**, uppercase Rajdhani titles, HUD tick marks, and a red hover on close. |
+| **Glitch animation** | KWin effect `RD-OS Glitch`. Windows flash and jitter in, and switch off like a CRT when closed. It replaces the default *Scale* animation and can be changed in *System Settings → Window Management → Desktop Effects*. |
 | **Panel theme** | Thin (30 px), non-floating panel with sharp corners and a neon-yellow top edge. |
 | **Login screen** | Custom SDDM theme: `RD-OS // AUTHENTICATION` panel with a **JACK IN** button. The panel shakes on a wrong password. |
 | **Fonts** | [Rajdhani](https://fonts.google.com/specimen/Rajdhani) for the UI, [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono) for terminals. |
@@ -147,6 +148,7 @@ Example: theme the desktop only, without touching your terminal or login screen:
 ├── color-schemes/NightCity2077.colors        # color scheme
 ├── plasma/desktoptheme/NightCity2077/        # sharp panel with yellow edge
 ├── kwin/decorations/kwin4_decoration_qml_rdos/ # cut-corner window decoration (QML)
+├── kwin/effects/rdos_glitch/                # glitch open / CRT close animation (JS)
 ├── plasma/wallpapers/org.nightcity.hud/      # live HUD wallpaper (QML + data script + fonts)
 ├── wallpapers/radius-tech.png                # static fallback wallpaper
 ├── fonts/rd-os/                              # Rajdhani, Share Tech Mono, Nerd symbols
