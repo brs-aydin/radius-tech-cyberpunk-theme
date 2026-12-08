@@ -191,13 +191,13 @@ Everything except the login screen lives in your home directory, so **normal sys
 
 ## The live HUD wallpaper
 
-The wallpaper is a native Plasma wallpaper plugin written in QML (`org.nightcity.hud`). Every 3 seconds it reads data from its bundled `contents/code/sysinfo.sh`, which only reads `/proc`, `/sys`, `df`, `ps` and `journalctl`. Nothing is sent anywhere.
+The wallpaper is a native Plasma wallpaper plugin written in QML (`org.nightcity.hud`). Every 3 seconds it reads data from its bundled `contents/code/sysinfo.sh`, which only reads `/proc`, `/sys`, `df`, `ps`, `journalctl` and the `upower` battery history. Nothing is sent anywhere.
 
 | Area | Shows |
 |---|---|
 | Header | Your title (default `RADIUS TECH`) with random glitch, `TAG // user@host` |
 | Clock | Time with seconds, date |
-| `// SYSTEM.INFO` | Kernel, uptime, load average and core count, process count, network interface and IP, fan RPM, power draw and battery |
+| `// SYSTEM.INFO` | Kernel, uptime, load average and core count, process count, network interface and IP, fan RPM, power draw in watts (measured on battery, `~` estimated on AC) and battery |
 | `// SYS.LOG` | Last lines of the system journal |
 | `// CPU.LOAD` | Usage % and a 3-minute scrolling graph |
 | Bars | Memory, swap and root-disk usage (turn red above 85 %) |
@@ -279,8 +279,8 @@ The plugin targets Plasma 6. After a major Plasma upgrade the QML API may change
 **The HUD's temperature looks scary on AMD APUs.**
 On some older AMD chips, `k10temp` reports *Tctl*. That is a control value for fan management, not a real temperature. For this reason the HUD shows **fan RPM** instead.
 
-**The POWER row shows `AC` instead of watts.**
-The wattage comes from the battery: while unplugged it is the discharge rate (what the whole laptop draws), while charging it is the charge rate (`AC +x W`). Plugged in with a full battery, or on a desktop, there is no sensor to read, so the HUD shows `AC` rather than a guess.
+**The POWER row shows `~` in front of the watts, or just `AC`.**
+Laptops only measure their power draw through the battery. Unplugged, the HUD shows that real discharge rate (what the whole machine draws). Plugged in there is nothing to measure, so the value is an estimate marked with `~`: it takes the range your laptop really drew on battery (from the `upower` history in `/var/lib/upower`) and scales it with the current CPU load. It ignores screen brightness and GPU load, so treat it as a rough figure. If the laptop has never run on battery, or on a desktop, the row just says `AC`.
 
 **Icons/glyphs show as boxes in the terminal.**
 The installer downloads *Symbols Nerd Font*. Run `fc-cache -f` and restart the terminal.

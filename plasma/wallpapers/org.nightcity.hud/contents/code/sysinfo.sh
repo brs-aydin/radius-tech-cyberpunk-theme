@@ -25,6 +25,10 @@ if [ -n "$b" ]; then
   [ -z "$ac" ] && { [ "$st" = Discharging ] && ac=0 || ac=1; }
   if [ "$st" = Charging ]; then m=chg; elif [ "$ac" = 0 ]; then m=bat; else m=ac; fi
   echo "power=${pw:-0} $m"
+  # No meter on mains, so hand the HUD this machine's own on-battery range (10th and 90th percentile of the real
+  # discharge rates upower has logged, in microwatts). It scales between the two with CPU load to estimate the draw.
+  [ "$m" != bat ] && awk '$3=="discharging" && $2>=2 && $2<300 {print $2}' /var/lib/upower/history-rate-*.dat 2>/dev/null | LC_ALL=C sort -n |
+    awk '{a[NR]=$1} END{if (NR>=20) printf "pmodel=%d %d\n", a[int(NR*0.1)+1]*1e6, a[int(NR*0.9)+1]*1e6}'
 fi
 echo "host=$(cat /proc/sys/kernel/hostname)"; echo "user=${USER:-$(id -un)}"; echo "kernel=$(uname -r)"; echo "cores=$(nproc)"
 echo "ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{print $2" "$4}' | head -1)"

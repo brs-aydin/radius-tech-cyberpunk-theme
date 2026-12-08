@@ -63,6 +63,9 @@ Rectangle {
     property string bat: ""
     property real powerW: 0          // battery discharge / charge rate in watts
     property string powerMode: ""    // bat = running on battery, chg = charging, ac = mains
+    property real powerIdle: 0       // this machine's measured on-battery range (idle .. busy), watts
+    property real powerFull: 0
+    property real powerEst: 0        // estimate used on mains, where nothing can be measured
     property string host: "RADIUS TECH"
     property string user: ""
     property string kernel: ""
@@ -83,16 +86,18 @@ Rectangle {
         return (d > 0 ? d + "D " : "") + ("0" + h).slice(-2) + "H " + ("0" + m).slice(-2) + "M"
     }
 
-    // watts are only shown where they are measured: on battery (whole-machine draw) or while charging (charge rate)
+    // on battery: the measured whole-machine draw. on mains: "~" estimate from the measured on-battery range and
+    // CPU load; without that history, just AC (plus the charge rate while charging)
     function powerText() {
         if (!bat) return "AC"
         var w = powerMode === "bat" ? (powerW > 0 ? powerW.toFixed(1) + " W" : "-- W")
+              : powerFull > 0 ? "~" + powerEst.toFixed(1) + " W"
               : "AC" + (powerMode === "chg" && powerW > 0 ? " +" + powerW.toFixed(1) + " W" : "")
         return w + "  //  BAT " + bat.toUpperCase().replace(" ", "%  ")
     }
 
     function parse(out) {
-        var lines = out.split("\n"); var t = []; var l = []; var pw = 0; var pm = ""
+        var lines = out.split("\n"); var t = []; var l = []; var pw = 0; var pm = ""; var pi = 0; var pf = 0
         for (var i = 0; i < lines.length; i++) {
             var eq = lines[i].indexOf("="); if (eq < 0) continue
             var k = lines[i].slice(0, eq), v = lines[i].slice(eq + 1), p = v.split(" ")
@@ -121,6 +126,7 @@ Rectangle {
             else if (k === "fans") fans = v ? v.split(" ").map(Number) : []
             else if (k === "bat") bat = v
             else if (k === "power") { pw = +p[0] / 1e6; pm = p[1] || "" }
+            else if (k === "pmodel") { pi = +p[0] / 1e6; pf = +p[1] / 1e6 }
             else if (k === "host") host = v
             else if (k === "user") user = v
             else if (k === "kernel") kernel = v
@@ -129,7 +135,11 @@ Rectangle {
             else if (k === "top") t.push(p)
             else if (k === "log") l.push(v)
         }
-        tops = t; powerW = pw; powerMode = pm
+        tops = t; powerW = pw; powerMode = pm; powerIdle = pi; powerFull = pf
+        // smooth over the last 15 s of CPU load so the estimate does not jump around
+        var h = cpuHist.slice(-5); var c = 0
+        for (var j = 0; j < h.length; j++) c += h[j]
+        powerEst = pi + (pf - pi) * (h.length ? c / h.length : cpuPct) / 100
         if (l.length) logs = l.slice(-3)
         cpuCanvas.requestPaint(); netCanvas.requestPaint()
     }
