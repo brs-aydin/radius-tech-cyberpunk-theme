@@ -61,6 +61,8 @@ Rectangle {
     property string procs: "-"
     property var fans: []
     property string bat: ""
+    property real powerW: 0          // battery discharge / charge rate in watts
+    property string powerMode: ""    // bat = running on battery, chg = charging, ac = mains
     property string host: "RADIUS TECH"
     property string user: ""
     property string kernel: ""
@@ -81,8 +83,16 @@ Rectangle {
         return (d > 0 ? d + "D " : "") + ("0" + h).slice(-2) + "H " + ("0" + m).slice(-2) + "M"
     }
 
+    // watts are only shown where they are measured: on battery (whole-machine draw) or while charging (charge rate)
+    function powerText() {
+        if (!bat) return "AC"
+        var w = powerMode === "bat" ? (powerW > 0 ? powerW.toFixed(1) + " W" : "-- W")
+              : "AC" + (powerMode === "chg" && powerW > 0 ? " +" + powerW.toFixed(1) + " W" : "")
+        return w + "  //  BAT " + bat.toUpperCase().replace(" ", "%  ")
+    }
+
     function parse(out) {
-        var lines = out.split("\n"); var t = []; var l = []
+        var lines = out.split("\n"); var t = []; var l = []; var pw = 0; var pm = ""
         for (var i = 0; i < lines.length; i++) {
             var eq = lines[i].indexOf("="); if (eq < 0) continue
             var k = lines[i].slice(0, eq), v = lines[i].slice(eq + 1), p = v.split(" ")
@@ -110,6 +120,7 @@ Rectangle {
             else if (k === "procs") procs = v
             else if (k === "fans") fans = v ? v.split(" ").map(Number) : []
             else if (k === "bat") bat = v
+            else if (k === "power") { pw = +p[0] / 1e6; pm = p[1] || "" }
             else if (k === "host") host = v
             else if (k === "user") user = v
             else if (k === "kernel") kernel = v
@@ -118,7 +129,7 @@ Rectangle {
             else if (k === "top") t.push(p)
             else if (k === "log") l.push(v)
         }
-        tops = t
+        tops = t; powerW = pw; powerMode = pm
         if (l.length) logs = l.slice(-3)
         cpuCanvas.requestPaint(); netCanvas.requestPaint()
     }
@@ -213,7 +224,7 @@ Rectangle {
                     ["PROCS", root.procs],
                     ["NETLINK", root.ip.toUpperCase()],
                     ["FAN.RPM", root.fans.length ? root.fans[0] + " RPM" : "N/A"],
-                    ["BATTERY", root.bat ? root.bat.toUpperCase().replace(" ", "%  ") : "AC"]
+                    ["POWER", root.powerText()]
                 ]
                 Row {
                     Text { width: 170 * root.s; text: modelData[0]; color: root.cDim; font.family: root.mono; font.pixelSize: 19 * root.s }

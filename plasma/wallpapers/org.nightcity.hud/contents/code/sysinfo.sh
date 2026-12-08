@@ -12,6 +12,20 @@ read -r l1 l2 l3 pr _ < /proc/loadavg; echo "load=$l1 $l2 $l3"; echo "procs=${pr
 fans=""; for h in /sys/class/hwmon/hwmon*; do [ "$(cat $h/name)" = asus ] && for f in $h/fan*_input; do fans="$fans $(cat $f)"; done; done
 echo "fans=${fans# }"
 b=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -1); [ -n "$b" ] && echo "bat=$(cat $b/capacity) $(cat $b/status)"
+# Power in microwatts, only where it is really measured: the battery's discharge rate while unplugged (= what the
+# whole machine draws) or its charge rate while charging. On AC with a full battery there is nothing to measure.
+if [ -n "$b" ]; then
+  st=$(cat "$b/status"); pw=$(cat "$b/power_now" 2>/dev/null)
+  [ -z "$pw" ] && [ -r "$b/current_now" ] && [ -r "$b/voltage_now" ] && pw=$(( $(cat "$b/current_now") * $(cat "$b/voltage_now") / 1000000 ))
+  pw=${pw#-}; ac=""
+  for o in /sys/class/power_supply/*/online; do
+    [ -r "$o" ] && [ "$(cat "${o%/online}/type" 2>/dev/null)" != Battery ] || continue
+    ac=$(cat "$o"); [ "$ac" = 1 ] && break
+  done
+  [ -z "$ac" ] && { [ "$st" = Discharging ] && ac=0 || ac=1; }
+  if [ "$st" = Charging ]; then m=chg; elif [ "$ac" = 0 ]; then m=bat; else m=ac; fi
+  echo "power=${pw:-0} $m"
+fi
 echo "host=$(cat /proc/sys/kernel/hostname)"; echo "user=${USER:-$(id -un)}"; echo "kernel=$(uname -r)"; echo "cores=$(nproc)"
 echo "ip=$(ip -4 -o addr show scope global 2>/dev/null | awk '{print $2" "$4}' | head -1)"
 ps -eo pcpu,pmem,comm --sort=-pcpu --no-headers | grep -vE " (ps|sysinfo.sh|bash|sh|awk|head|grep)$" | head -6 | awk '{print "top="$1" "$2" "$3}'

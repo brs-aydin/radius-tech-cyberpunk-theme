@@ -47,7 +47,7 @@ RD-OS turns a stock Kubuntu / KDE Plasma 6 desktop into something that looks lik
 
 | Part | What it does |
 |---|---|
-| **Live HUD wallpaper** | Animated wallpaper with *real* data: CPU graph, RAM, swap and disk bars, network traffic, top processes, uptime, fan speed, battery and a live system log. |
+| **Live HUD wallpaper** | Animated wallpaper with *real* data: CPU graph, RAM, swap and disk bars, network traffic, top processes, uptime, fan speed, battery, power draw in watts and a live system log. |
 | **Color scheme** | `Night City 2077`. Coral text on black, cyan selections and a yellow active title bar. GTK apps (Chrome, Firefox, GIMP…) follow it through Breeze GTK. |
 | **Global Theme** | `RD-OS // Radius Tech` in *System Settings → Colors & Themes → Global Theme*. It re-applies colors, Plasma style, decoration, icons and cursor in one click. Tick *Use desktop layout from theme* to also get the thin panel and HUD wallpaper. |
 | **Boot splash** | RD-OS boot sequence shown while Plasma starts: yellow header, segmented progress bar and a log that reports OK step by step. |
@@ -197,7 +197,7 @@ The wallpaper is a native Plasma wallpaper plugin written in QML (`org.nightcity
 |---|---|
 | Header | Your title (default `RADIUS TECH`) with random glitch, `TAG // user@host` |
 | Clock | Time with seconds, date |
-| `// SYSTEM.INFO` | Kernel, uptime, load average and core count, process count, network interface and IP, fan RPM, battery |
+| `// SYSTEM.INFO` | Kernel, uptime, load average and core count, process count, network interface and IP, fan RPM, power draw and battery |
 | `// SYS.LOG` | Last lines of the system journal |
 | `// CPU.LOAD` | Usage % and a 3-minute scrolling graph |
 | Bars | Memory, swap and root-disk usage (turn red above 85 %) |
@@ -278,6 +278,9 @@ The plugin targets Plasma 6. After a major Plasma upgrade the QML API may change
 
 **The HUD's temperature looks scary on AMD APUs.**
 On some older AMD chips, `k10temp` reports *Tctl*. That is a control value for fan management, not a real temperature. For this reason the HUD shows **fan RPM** instead.
+
+**The POWER row shows `AC` instead of watts.**
+The wattage comes from the battery: while unplugged it is the discharge rate (what the whole laptop draws), while charging it is the charge rate (`AC +x W`). Plugged in with a full battery, or on a desktop, there is no sensor to read, so the HUD shows `AC` rather than a guess.
 
 **Icons/glyphs show as boxes in the terminal.**
 The installer downloads *Symbols Nerd Font*. Run `fc-cache -f` and restart the terminal.
